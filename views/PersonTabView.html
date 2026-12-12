@@ -1,0 +1,87 @@
+<!-- View: PersonTabView. WPF file: src/Care.Client/Views/PersonTabView.xaml
+     Template: Detail (form). Covers: F41 (add a consumption to the tab of a person, member or not; the product really taken
+     is chosen to keep the stock; a stock at zero warns but does not block), F45 (payment, partial or complete, of a tab or
+     of a membership fee; what exceeds the debt is a gift to the club), F50 (read only for auditors and presidency:
+     the two panels with buttons are hidden). Navigation: back to DebtListView. -->
+<div data-title="Ardoise d'une personne" class="column">
+
+  <div class="form">
+
+    <section class="panel column">
+      <p class="text-strong">Élise Marchal, membre</p>
+      <div class="grid-2">
+        <p class="text">Cotisation 2026 : 3,00 €, payé 0,00 €, reste 3,00 €</p>
+        <p class="text">Ardoise : reste 4,50 €</p>
+      </div>
+      <p class="text-strong">Total dû : 7,50 €</p>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Ajouter une consommation</h2>
+      <div class="message">Il ne reste plus de « Barre Choco Noisette » en stock d'après l'application. La vente reste possible : vérifiez qu'un achat n'a pas été oublié.</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Article *</label>
+          <select><option>Barre chocolatée, 1,50 €</option><option>Canette, 1,00 €</option><option>Chips, 1,50 €</option></select>
+        </div>
+        <div class="field">
+          <label>Produit pris *</label>
+          <select><option>Barre Choco Noisette</option><option>Barre Caramel</option></select>
+          <span class="hint">Sert à tenir le stock. Le prix est celui de l'article.</span>
+        </div>
+      </div>
+      <div class="row space-between" style="align-items: flex-end;">
+        <div class="field">
+          <label>Quantité *</label>
+          <input class="short" value="1">
+        </div>
+        <button class="button button-primary">Ajouter à l'ardoise</button>
+      </div>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Enregistrer un paiement</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Ce qui est payé *</label>
+          <select><option>L'ardoise</option><option>La cotisation 2026</option></select>
+        </div>
+        <div class="field">
+          <label>Date du paiement *</label>
+          <input type="date" value="2026-12-12">
+        </div>
+      </div>
+      <div class="row space-between" style="align-items: flex-end;">
+        <div class="field">
+          <label>Montant reçu *</label>
+          <input class="amount" value="5,00">
+          <span class="hint">Ce montant dépasse l'ardoise de 0,50 €. Le surplus sera enregistré comme un don au club.</span>
+        </div>
+        <button class="button button-primary">Enregistrer le paiement</button>
+      </div>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Détail de l'ardoise</h2>
+      <table class="table">
+        <thead><tr><th>Date</th><th>Ligne</th><th class="number">Quantité</th><th class="number">Montant</th></tr></thead>
+        <tbody>
+          <tr><td>05/12/2026</td><td>Canette (Limonade citron)</td><td class="number">1</td><td class="number">1,00 €</td></tr>
+          <tr><td>05/12/2026</td><td>Chips (Chips paprika)</td><td class="number">1</td><td class="number">1,50 €</td></tr>
+          <tr><td>05/12/2026</td><td>Paiement reçu</td><td class="number"></td><td class="number">- 1,00 €</td></tr>
+          <tr><td>12/12/2026</td><td>Barre chocolatée (Barre Caramel)</td><td class="number">2</td><td class="number">3,00 €</td></tr>
+          <tr><td class="text-strong">Reste à payer</td><td></td><td></td><td class="number text-strong">4,50 €</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">Une ligne garde le prix du jour où elle a été encodée, même si le prix de l'article change ensuite.</p>
+    </section>
+
+    <div class="row align-right">
+      <a class="button" href="#views/DebtListView">Retour à « Qui doit quoi »</a>
+    </div>
+
+    <p class="small muted">Un vérificateur des comptes ou la présidence voient cet écran sans les panneaux « Ajouter une consommation » et « Enregistrer un paiement ».</p>
+
+  </div>
+
+</div>

@@ -1,0 +1,34 @@
+<!-- View: ReferenceAmountsView. WPF file: src/Care.Client/Views/ReferenceAmountsView.xaml
+     Template: Detail (form). Covers: F49 (reference amounts: yearly membership fee, subsidy).
+     Sale prices are reference amounts too: they are changed in ItemListView. -->
+<div data-title="Montants de référence" class="column">
+
+  <div class="form">
+
+    <div class="message">Un nouveau montant ne change rien à ce qui est déjà encodé : les cotisations et les ventes gardent leur valeur d'origine.</div>
+
+    <section class="panel column">
+      <h2 class="title">Montants</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Cotisation annuelle d'un membre *</label>
+          <input class="amount" value="50,00">
+          <span class="hint">En euros. Sert au calcul de la cotisation, y compris en cours d'année.</span>
+        </div>
+        <div class="field">
+          <label>Subside annuel *</label>
+          <input class="amount" value="400,00">
+          <span class="hint">En euros.</span>
+        </div>
+      </div>
+      <p class="text muted">Les prix de vente se modifient dans « Articles ».</p>
+    </section>
+
+    <div class="row align-right">
+      <button class="button">Annuler</button>
+      <button class="button button-primary">Enregistrer</button>
+    </div>
+
+  </div>
+
+</div>

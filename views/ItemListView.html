@@ -1,0 +1,60 @@
+<!-- View: ItemListView. WPF file: src/Care.Client/Views/ItemListView.xaml
+     Template: List with panel. Covers: F35 (generic item and its sale price), F36 (specific items attached to a generic item).
+     The stock itself is not shown here: consulting the stock is not in the first version. -->
+<div data-title="Articles" class="column">
+
+  <div class="toolbar">
+    <div class="search">
+      <input placeholder="Nom de l'article">
+      <button class="button">Rechercher</button>
+    </div>
+    <button class="button button-primary">Ajouter un article</button>
+  </div>
+
+  <div class="grid-list-detail">
+    <table class="table">
+      <thead><tr><th>Article vendu</th><th class="number">Produits</th><th class="number">Prix de vente</th></tr></thead>
+      <tbody>
+        <tr class="selected"><td>Barre chocolatée</td><td class="number">2</td><td class="number">1,50 €</td></tr>
+        <tr><td>Canette</td><td class="number">3</td><td class="number">1,00 €</td></tr>
+        <tr><td>Chips</td><td class="number">2</td><td class="number">1,50 €</td></tr>
+        <tr><td>Eau</td><td class="number">1</td><td class="number">0,50 €</td></tr>
+      </tbody>
+    </table>
+
+    <div class="panel column">
+      <p class="text-strong">Barre chocolatée</p>
+      <div class="field">
+        <label>Nom de l'article *</label>
+        <input value="Barre chocolatée">
+      </div>
+      <div class="field">
+        <label>Prix de vente *</label>
+        <input class="amount" value="1,50">
+        <span class="hint">Les ventes déjà encodées gardent leur ancien prix.</span>
+      </div>
+      <div class="row align-right">
+        <button class="button">Annuler</button>
+        <button class="button button-primary">Enregistrer</button>
+      </div>
+
+      <p class="text-strong">Produits achetés en magasin</p>
+      <table class="table">
+        <thead><tr><th>Produit</th><th class="action"></th></tr></thead>
+        <tbody>
+          <tr><td>Barre Choco Noisette</td><td class="action"><button class="button button-small">Retirer</button></td></tr>
+          <tr><td>Barre Caramel</td><td class="action"><button class="button button-small">Retirer</button></td></tr>
+        </tbody>
+      </table>
+      <div class="field">
+        <label>Nouveau produit</label>
+        <div class="search">
+          <input placeholder="Nom du produit" style="flex: 1; min-width: 0; width: auto;">
+          <button class="button">Ajouter</button>
+        </div>
+        <span class="hint">Chaque produit acheté est vendu sous un seul article.</span>
+      </div>
+    </div>
+  </div>
+
+</div>

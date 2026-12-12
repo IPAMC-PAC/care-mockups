@@ -1,0 +1,68 @@
+<!-- View: PurchaseView. WPF file: src/Care.Client/Views/PurchaseView.xaml
+     Template: Detail (form). Covers: F37 (purchase in a shop: specific items, quantities and real prices, added to the stock,
+     paid by the club cash box or advanced by a person). The refund of the person is not in the first version. -->
+<div data-title="Achat en magasin" class="column">
+
+  <div class="form">
+
+    <section class="panel column">
+      <h2 class="title">L'achat</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Date de l'achat *</label>
+          <input type="date" value="2026-12-12">
+        </div>
+        <div class="field">
+          <label>Magasin</label>
+          <input value="Supermarché du Centre">
+        </div>
+        <div class="field">
+          <label>Payé par *</label>
+          <select><option>Une personne qui a avancé l'argent</option><option>La caisse du club</option></select>
+        </div>
+        <div class="field">
+          <label>Personne qui a avancé l'argent *</label>
+          <select><option>Patrick Delcroix</option><option>Sophie Lambert</option><option>Jean Dupont</option></select>
+          <span class="hint">Ce champ est désactivé quand la caisse du club a payé.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Produits achetés</h2>
+      <table class="table">
+        <thead><tr><th>Produit</th><th>Vendu comme</th><th class="number">Quantité</th><th class="number">Prix payé</th><th class="action"></th></tr></thead>
+        <tbody>
+          <tr><td>Barre Choco Noisette</td><td>Barre chocolatée</td><td class="number">24</td><td class="number">14,40 €</td><td class="action"><button class="button button-small">Retirer</button></td></tr>
+          <tr><td>Limonade citron</td><td>Canette</td><td class="number">12</td><td class="number">6,60 €</td><td class="action"><button class="button button-small">Retirer</button></td></tr>
+          <tr><td class="text-strong">Total de l'achat</td><td></td><td></td><td class="number text-strong">21,00 €</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="row" style="align-items: flex-end;">
+        <div class="field">
+          <label>Produit *</label>
+          <select><option>Chips paprika</option><option>Barre Caramel</option><option>Eau plate 50 cl</option></select>
+        </div>
+        <div class="field">
+          <label>Quantité *</label>
+          <input class="short" value="10">
+        </div>
+        <div class="field">
+          <label>Prix payé pour le lot *</label>
+          <input class="amount" value="8,90">
+        </div>
+        <button class="button">Ajouter la ligne</button>
+      </div>
+      <p class="small muted">Un produit qui n'est pas dans la liste se crée d'abord dans « Articles ».</p>
+    </section>
+
+    <div class="row align-right">
+      <button class="button">Annuler</button>
+      <button class="button button-primary">Enregistrer l'achat</button>
+    </div>
+
+    <p class="small muted">À l'enregistrement, les quantités sont ajoutées au stock.</p>
+
+  </div>
+
+</div>

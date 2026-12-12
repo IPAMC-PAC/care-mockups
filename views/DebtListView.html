@@ -1,0 +1,37 @@
+<!-- View: DebtListView. WPF file: src/Care.Client/Views/DebtListView.xaml
+     Template: List. Covers: F46 ("who owes what": late membership fees and unpaid tabs),
+     F50 (auditors and presidency see the same list, read only: no button changes anything here).
+     Navigation: "Ouvrir" opens PersonTabView. -->
+<div data-title="Qui doit quoi" class="column">
+
+  <div class="toolbar" style="align-items: flex-end;">
+    <div class="row" style="align-items: flex-end;">
+      <div class="field">
+        <label>Année</label>
+        <select><option>2026</option><option>2025</option></select>
+      </div>
+      <div class="search">
+        <input placeholder="Nom, prénom ou pseudonyme">
+        <button class="button">Rechercher</button>
+      </div>
+      <label class="checkbox"><input type="checkbox"> Afficher aussi les personnes qui ne doivent rien</label>
+    </div>
+  </div>
+
+  <p class="text muted">4 personnes doivent de l'argent au club, pour un total de 71,50 €</p>
+
+  <table class="table">
+    <thead>
+      <tr><th>Nom</th><th>Prénom</th><th>Type</th><th class="number">Cotisation 2026</th><th class="number">Ardoise</th><th class="number">Total dû</th><th class="action"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Blanchard</td><td>Nicolas</td><td>Membre</td><td class="number">30,00 €</td><td class="number">6,50 €</td><td class="number">36,50 €</td><td class="action"><a class="button button-small" href="#views/PersonTabView">Ouvrir</a></td></tr>
+      <tr class="selected"><td>Marchal</td><td>Élise</td><td>Membre</td><td class="number">3,00 €</td><td class="number">4,50 €</td><td class="number">7,50 €</td><td class="action"><a class="button button-small" href="#views/PersonTabView">Ouvrir</a></td></tr>
+      <tr><td>Petit</td><td>Lucas</td><td>Membre</td><td class="number">25,00 €</td><td class="number">0,00 €</td><td class="number">25,00 €</td><td class="action"><a class="button button-small" href="#views/PersonTabView">Ouvrir</a></td></tr>
+      <tr><td>Simon</td><td>Emma</td><td>Invitée</td><td class="number"></td><td class="number">2,50 €</td><td class="number">2,50 €</td><td class="action"><a class="button button-small" href="#views/PersonTabView">Ouvrir</a></td></tr>
+    </tbody>
+  </table>
+
+  <p class="small muted">Les montants sont calculés par l'application à partir des consommations, des cotisations et des paiements. Un vérificateur des comptes voit cette liste sans pouvoir rien modifier.</p>
+
+</div>
