@@ -1,0 +1,67 @@
+<!-- View: UserAccountListView. WPF file: src/Care.Client/Views/UserAccountListView.xaml
+     Template: List with panel. Covers: F02 (create, change and deactivate a user account), F03 (give an account the rights
+     of its role), F52 (reset a password with a temporary password, to change at the first login).
+     Only the president and the vice-president see this screen: nothing here can be delegated (RG23). -->
+<div data-title="Comptes des utilisateurs" class="column">
+
+  <div class="toolbar">
+    <div class="search">
+      <input placeholder="Nom ou identifiant">
+      <button class="button">Rechercher</button>
+    </div>
+    <button class="button button-primary">Créer un compte</button>
+  </div>
+
+  <div class="grid-list-detail">
+    <table class="table">
+      <thead><tr><th>Personne</th><th>Identifiant</th><th>Droits</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td>Jean Dupont</td><td>jean.dupont</td><td>Président</td><td><span class="status status-success">Actif</span></td></tr>
+        <tr><td>Sophie Lambert</td><td>sophie.lambert</td><td>Secrétaire</td><td><span class="status status-success">Actif</span></td></tr>
+        <tr class="selected"><td>Patrick Delcroix</td><td>patrick.delcroix</td><td>Trésorier</td><td><span class="status status-info">Mot de passe provisoire</span></td></tr>
+        <tr><td>Laurent Goffin</td><td>laurent.goffin</td><td>Vérificateur</td><td><span class="status status-success">Actif</span></td></tr>
+        <tr><td>Élise Marchal</td><td>elise.marchal</td><td>Délégation</td><td><span class="status status-success">Actif</span></td></tr>
+        <tr><td>Michel Lemaire</td><td>michel.lemaire</td><td>Aucun</td><td><span class="status">Désactivé</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="panel column">
+      <p class="text-strong">Patrick Delcroix</p>
+      <div class="field">
+        <label>Personne *</label>
+        <select><option>Patrick Delcroix</option><option>Sophie Lambert</option><option>Élise Marchal</option></select>
+        <span class="hint">Un compte appartient à une seule personne.</span>
+      </div>
+      <div class="field">
+        <label>Identifiant *</label>
+        <input value="patrick.delcroix">
+      </div>
+      <p class="text">Rôle au comité 2026 : trésorier</p>
+      <label class="checkbox"><input type="checkbox" checked> Donner à ce compte les droits de trésorier</label>
+      <div class="row align-right">
+        <button class="button">Annuler</button>
+        <button class="button button-primary">Enregistrer</button>
+      </div>
+
+      <p class="text-strong">Mot de passe</p>
+      <div class="message message-success">Mot de passe provisoire : Orval-4827. Donnez-le à Patrick : il devra le changer à sa première connexion.</div>
+      <div class="row"><button class="button">Réinitialiser le mot de passe</button></div>
+
+      <p class="text-strong">Accès</p>
+      <div class="row"><button class="button button-danger" data-open-dialog="deactivate-account">Désactiver ce compte</button></div>
+      <p class="small muted">Un compte n'est jamais effacé. Désactivé, il peut être réactivé plus tard.</p>
+    </div>
+  </div>
+
+  <div class="dialog-backdrop" id="deactivate-account">
+    <div class="dialog">
+      <h2 class="title">Désactiver ce compte ?</h2>
+      <p class="text">Patrick Delcroix ne pourra plus se connecter. Ses délégations seront retirées. Le compte et son historique sont conservés.</p>
+      <div class="row align-right">
+        <button class="button" data-close-dialog>Ne pas désactiver</button>
+        <button class="button button-danger" data-close-dialog>Désactiver le compte</button>
+      </div>
+    </div>
+  </div>
+
+</div>

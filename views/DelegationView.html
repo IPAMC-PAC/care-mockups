@@ -1,0 +1,56 @@
+<!-- View: DelegationView. WPF file: src/Care.Client/Views/DelegationView.xaml
+     Template: List with panel. Covers: F04 (an elected officer delegates part of his or her own rights to a member, by ticking
+     the features, and takes the delegation back at any time, RG35). The list of features depends on the connected profile:
+     here the secretary. Accounts and rights are never in the list (RG23). -->
+<div data-title="Délégations" class="column">
+
+  <div class="toolbar">
+    <p class="text muted">Vous confiez à un membre une partie de vos propres droits de secrétaire. Vous pouvez les reprendre à tout moment.</p>
+    <button class="button button-primary">Ajouter une délégation</button>
+  </div>
+
+  <div class="grid-list-detail">
+    <table class="table">
+      <thead><tr><th>Membre</th><th>Ce qui est confié</th><th>Depuis le</th></tr></thead>
+      <tbody>
+        <tr class="selected"><td>Élise Marchal</td><td>Inscriptions et présences</td><td>05/12/2026</td></tr>
+        <tr><td>Thomas Leroy</td><td>Tables, Jeux et maîtrises</td><td>14/11/2026</td></tr>
+      </tbody>
+    </table>
+
+    <div class="panel column">
+      <p class="text-strong">Délégation à Élise Marchal</p>
+      <div class="field">
+        <label>Membre *</label>
+        <select><option>Élise Marchal</option><option>Nicolas Blanchard</option><option>Lucas Petit</option></select>
+        <span class="hint">Seuls les membres sont proposés.</span>
+      </div>
+      <p class="text">Ce que vous lui confiez *</p>
+      <label class="checkbox"><input type="checkbox"> Fiches des personnes</label>
+      <label class="checkbox"><input type="checkbox"> Calendrier et responsable du jour</label>
+      <label class="checkbox"><input type="checkbox"> Tables</label>
+      <label class="checkbox"><input type="checkbox" checked> Inscriptions et présences</label>
+      <label class="checkbox"><input type="checkbox"> Jeux et maîtrises</label>
+      <label class="checkbox"><input type="checkbox"> Comité de l'année</label>
+      <p class="small muted">Un membre qui n'a pas encore de compte doit en recevoir un du président pour se connecter.</p>
+      <div class="row space-between">
+        <button class="button button-danger" data-open-dialog="remove-delegation">Retirer la délégation</button>
+        <button class="button button-primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="small muted">Le trésorier et la présidence ont le même écran, avec leurs propres fonctionnalités. Les comptes et les droits ne se délèguent jamais. Les délégations s'arrêtent à la fin du mandat.</p>
+
+  <div class="dialog-backdrop" id="remove-delegation">
+    <div class="dialog">
+      <h2 class="title">Retirer cette délégation ?</h2>
+      <p class="text">Élise Marchal ne pourra plus enregistrer les inscriptions et les présences. Son compte reste, sans aucun droit.</p>
+      <div class="row align-right">
+        <button class="button" data-close-dialog>Ne pas retirer</button>
+        <button class="button button-danger" data-close-dialog>Retirer la délégation</button>
+      </div>
+    </div>
+  </div>
+
+</div>
