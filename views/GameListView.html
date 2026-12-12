@@ -1,0 +1,54 @@
+<!-- View: GameListView. WPF file: src/Care.Client/Views/GameListView.xaml
+     Template: List with panel. Covers: F31 (list of games: title, description, number of players). -->
+<div data-title="Jeux" class="column">
+
+  <div class="toolbar">
+    <div class="search">
+      <input placeholder="Titre du jeu">
+      <button class="button">Rechercher</button>
+    </div>
+    <div class="row">
+      <a class="button" href="#views/MasteryView">Maîtrises des maîtres de jeu</a>
+      <button class="button button-primary">Ajouter un jeu</button>
+    </div>
+  </div>
+
+  <div class="grid-list-detail">
+    <table class="table">
+      <thead><tr><th>Titre</th><th class="number">Joueurs</th></tr></thead>
+      <tbody>
+        <tr><td>Capitaines des Sept Mers</td><td class="number">3 à 5</td></tr>
+        <tr class="selected"><td>Les Brumes d'Orval</td><td class="number">3 à 6</td></tr>
+        <tr><td>Néons et Poussière</td><td class="number">3 à 6</td></tr>
+        <tr><td>Royaumes oubliés du Nord</td><td class="number">4 à 6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="panel column">
+      <p class="text-strong">Les Brumes d'Orval</p>
+      <div class="field">
+        <label>Titre *</label>
+        <input value="Les Brumes d'Orval">
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea>Enquêtes et légendes dans une abbaye perdue au fond des bois.</textarea>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Joueurs, minimum *</label>
+          <input class="short" value="3">
+        </div>
+        <div class="field">
+          <label>Joueurs, maximum *</label>
+          <input class="short" value="6">
+        </div>
+      </div>
+      <div class="row align-right">
+        <button class="button">Annuler</button>
+        <button class="button button-primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+</div>

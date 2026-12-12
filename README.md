@@ -64,7 +64,7 @@ Tous les écrans suivent l'un de ces trois modèles. Pour un nouvel écran, on c
 | --- | --- | --- |
 | Liste | Une recherche, un bouton « Ajouter », un tableau | `views/MemberListView.html` |
 | Fiche | Des panneaux l'un sous l'autre, « Annuler » et « Enregistrer » en bas à droite | `views/PersonDetailView.html` |
-| Liste avec panneau | Le tableau à gauche, la fiche de la ligne choisie à droite | à venir |
+| Liste avec panneau | Le tableau à gauche, la fiche de la ligne choisie à droite | `views/GameListView.html` |
 
 Certains écrans montrent aussi, sous le titre « Le même écran dans d'autres cas », des états qu'on ne voit pas en même temps dans l'application (une erreur, une variante).
 

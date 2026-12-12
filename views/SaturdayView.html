@@ -1,0 +1,70 @@
+<!-- View: SaturdayView. WPF file: src/Care.Client/Views/SaturdayView.xaml
+     Template: Detail (form). Covers: F22 (tables of the afternoon and of the evening), F23 (Saturday without activity),
+     F24 (person in charge of the day). Navigation: back to CalendarView, opens TableDetailView and TableRegistrationsView. -->
+<div data-title="Samedi 19 décembre 2026" class="column">
+
+  <div class="form">
+
+    <div class="message">Les tables se modifient jusqu'au dimanche 13/12 à 18h. Les inscriptions se font jusqu'au jeudi 17/12 à 18h.</div>
+
+    <section class="panel column">
+      <h2 class="title">Organisation du samedi</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Responsable du jour *</label>
+          <select><option>Anne Collard</option><option>Michel Lemaire</option><option>Nouvelle personne…</option></select>
+          <span class="hint">Sans responsable du jour, aucune séance n'a lieu.</span>
+        </div>
+        <div class="field">
+          <label>Téléphone *</label>
+          <input value="0478 11 22 33">
+        </div>
+        <div class="field">
+          <label>E-mail *</label>
+          <input value="anne.collard@exemple.be">
+        </div>
+      </div>
+      <label class="checkbox"><input type="checkbox"> Samedi sans activité</label>
+      <div class="field">
+        <label>Motif du samedi sans activité</label>
+        <select disabled><option>Local indisponible</option><option>Pas de responsable du jour</option><option>Autre</option></select>
+      </div>
+      <div class="row align-right">
+        <button class="button button-primary">Enregistrer</button>
+      </div>
+    </section>
+
+    <section class="panel column">
+      <div class="toolbar">
+        <h2 class="title">Tables de l'après-midi, de 14h à 19h</h2>
+        <a class="button" href="#views/TableDetailView">Ajouter une table</a>
+      </div>
+      <table class="table">
+        <thead><tr><th>Local</th><th>Jeu</th><th>Maître de jeu</th><th>Scénario ou campagne</th><th class="number">Inscrits</th><th class="action"></th><th class="action"></th></tr></thead>
+        <tbody>
+          <tr><td>Local de couture</td><td>Les Brumes d'Orval</td><td>Thomas Leroy</td><td>La Tour du guet</td><td class="number">5 sur 6</td><td class="action"><a class="button button-small" href="#views/TableDetailView">Modifier</a></td><td class="action"><a class="button button-small" href="#views/TableRegistrationsView">Inscriptions</a></td></tr>
+          <tr><td>Cour</td><td>Capitaines des Sept Mers</td><td>Sophie Lambert</td><td>L'Île aux corbeaux</td><td class="number">3 sur 5</td><td class="action"><a class="button button-small" href="#views/TableDetailView">Modifier</a></td><td class="action"><a class="button button-small" href="#views/TableRegistrationsView">Inscriptions</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel column">
+      <div class="toolbar">
+        <h2 class="title">Tables du soir, à partir de 20h</h2>
+        <a class="button" href="#views/TableDetailView">Ajouter une table</a>
+      </div>
+      <table class="table">
+        <thead><tr><th>Local</th><th>Jeu</th><th>Maître de jeu</th><th>Scénario ou campagne</th><th class="number">Inscrits</th><th class="action"></th><th class="action"></th></tr></thead>
+        <tbody>
+          <tr><td>Local de couture</td><td>Néons et Poussière</td><td>Lucas Petit</td><td>Dernier métro</td><td class="number">6 sur 6</td><td class="action"><a class="button button-small" href="#views/TableDetailView">Modifier</a></td><td class="action"><a class="button button-small" href="#views/TableRegistrationsView">Inscriptions</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="row">
+      <a class="button" href="#views/CalendarView">Retour au calendrier</a>
+    </div>
+
+  </div>
+
+</div>

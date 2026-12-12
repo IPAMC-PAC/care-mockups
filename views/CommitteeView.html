@@ -1,0 +1,55 @@
+<!-- View: CommitteeView. WPF file: src/Care.Client/Views/CommitteeView.xaml
+     Template: Detail (form). Covers: F18 (update the six roles of the committee for a calendar year, see the previous years). -->
+<div data-title="Comité de l'année" class="column">
+
+  <div class="form">
+
+    <div class="toolbar">
+      <div class="field">
+        <label>Année civile</label>
+        <select><option>2027</option><option>2026</option><option>2025</option></select>
+      </div>
+    </div>
+
+    <section class="panel column">
+      <h2 class="title">Comité 2027</h2>
+      <p class="text muted">Les six rôles sont choisis parmi les membres. Les comités des années passées se consultent sans se modifier.</p>
+      <div class="grid-2">
+        <div class="field">
+          <label>Président *</label>
+          <select><option>Jean Dupont</option><option>Sophie Lambert</option></select>
+        </div>
+        <div class="field">
+          <label>Vice-président *</label>
+          <select><option>Michel Lemaire</option><option>Jean Dupont</option></select>
+        </div>
+        <div class="field">
+          <label>Secrétaire *</label>
+          <select><option>Sophie Lambert</option><option>Jean Dupont</option></select>
+        </div>
+        <div class="field">
+          <label>Trésorier *</label>
+          <select><option>Patrick Delcroix</option><option>Jean Dupont</option></select>
+        </div>
+        <div class="field">
+          <label>Vérificateur des comptes *</label>
+          <select><option>Laurent Goffin</option><option>Jean Dupont</option></select>
+        </div>
+        <div class="field error">
+          <label>Vérificateur des comptes *</label>
+          <select><option>Laurent Goffin</option><option>Hélène Deneubourg</option></select>
+          <span class="hint">Laurent Goffin est déjà vérificateur. Choisissez une autre personne.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="row align-right">
+      <button class="button">Annuler</button>
+      <button class="button button-primary">Enregistrer le comité</button>
+    </div>
+
+    <p class="small muted">Après l'enregistrement, la présidence confirme les changements de droits des comptes.</p>
+
+  </div>
+
+</div>

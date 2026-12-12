@@ -1,0 +1,43 @@
+<!-- View: TableRegistrationsView. WPF file: src/Care.Client/Views/TableRegistrationsView.xaml
+     Template: List. Covers: F28 (register or unregister a player until Thursday 6 pm, with the number of seats),
+     F30 (real presence of each registered player), F15 (guest who already came once). Navigation: back to SaturdayView. -->
+<div data-title="Inscriptions à une table" class="column">
+
+  <section class="panel column">
+    <p class="text-strong">Les Brumes d'Orval, « La Tour du guet »</p>
+    <p class="text">Samedi 19 décembre 2026, après-midi, local de couture. Maître de jeu : Thomas Leroy.</p>
+    <p class="text muted">5 inscrits sur 6 places. Inscriptions ouvertes jusqu'au jeudi 17/12 à 18h.</p>
+  </section>
+
+  <div class="message">Vlad le Rouge est déjà venu une fois comme invité, le 14/11/2026. Il doit adhérer pour revenir.</div>
+
+  <div class="toolbar">
+    <div class="search">
+      <input placeholder="Nom, prénom ou pseudonyme" value="Vlad">
+      <button class="button">Rechercher</button>
+      <button class="button button-primary" disabled>Inscrire à la table</button>
+    </div>
+    <a class="button" href="#views/PersonDetailView">Créer une fiche</a>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr><th>Nom</th><th>Prénom</th><th>Pseudonyme</th><th>Type</th><th>Présent le jour même</th><th class="action"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Lambert</td><td>Sophie</td><td>Lunaris</td><td>Membre</td><td><label class="checkbox"><input type="checkbox" checked> Présente</label></td><td class="action"><button class="button button-small">Désinscrire</button></td></tr>
+      <tr><td>Marchal</td><td>Élise</td><td>Brindille</td><td>Membre</td><td><label class="checkbox"><input type="checkbox" checked> Présente</label></td><td class="action"><button class="button button-small">Désinscrire</button></td></tr>
+      <tr><td>Blanchard</td><td>Nicolas</td><td></td><td>Membre</td><td><label class="checkbox"><input type="checkbox"> Présent</label></td><td class="action"><button class="button button-small">Désinscrire</button></td></tr>
+      <tr><td>Dupont</td><td>Jean</td><td>Le Vieux</td><td>Membre</td><td><label class="checkbox"><input type="checkbox" checked> Présent</label></td><td class="action"><button class="button button-small">Désinscrire</button></td></tr>
+      <tr><td>Simon</td><td>Emma</td><td></td><td>Invitée</td><td><label class="checkbox"><input type="checkbox" checked> Présente</label></td><td class="action"><button class="button button-small">Désinscrire</button></td></tr>
+    </tbody>
+  </table>
+
+  <div class="toolbar">
+    <a class="button" href="#views/SaturdayView">Retour au samedi</a>
+    <button class="button button-primary">Enregistrer les présences</button>
+  </div>
+
+  <p class="small muted">Les cases « Présent » se cochent le samedi même. Après le jeudi 18h, « Inscrire » et « Désinscrire » ne sont plus proposés.</p>
+
+</div>

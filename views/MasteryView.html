@@ -1,0 +1,51 @@
+<!-- View: MasteryView. WPF file: src/Care.Client/Views/MasteryView.xaml
+     Template: List with panel. Covers: F32 (per game master and per game, the scenarios and campaigns mastered, with their state),
+     F17 (only members who are game masters are listed). -->
+<div data-title="Maîtrises des maîtres de jeu" class="column">
+
+  <div class="toolbar" style="align-items: flex-end;">
+    <div class="row">
+      <div class="field">
+        <label>Maître de jeu</label>
+        <select><option>Thomas Leroy</option><option>Sophie Lambert</option><option>Lucas Petit</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <a class="button" href="#views/GameListView">Retour aux jeux</a>
+      <button class="button button-primary">Ajouter une maîtrise</button>
+    </div>
+  </div>
+
+  <div class="grid-list-detail">
+    <table class="table">
+      <thead><tr><th>Jeu</th><th>Scénario ou campagne</th><th>Campagne</th><th>État</th></tr></thead>
+      <tbody>
+        <tr class="selected"><td>Les Brumes d'Orval</td><td>La Tour du guet</td><td>Non</td><td><span class="status status-info">En cours</span></td></tr>
+        <tr><td>Les Brumes d'Orval</td><td>Le Marché noir</td><td>Non</td><td><span class="status">Prévu</span></td></tr>
+        <tr><td>Royaumes oubliés du Nord</td><td>L'Hiver des loups</td><td>Oui</td><td><span class="status status-success">Terminé</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="panel column">
+      <p class="text-strong">La Tour du guet</p>
+      <div class="field">
+        <label>Jeu *</label>
+        <select><option>Les Brumes d'Orval</option><option>Capitaines des Sept Mers</option><option>Néons et Poussière</option></select>
+      </div>
+      <div class="field">
+        <label>Titre du scénario ou de la campagne *</label>
+        <input value="La Tour du guet">
+      </div>
+      <label class="checkbox"><input type="checkbox"> C'est une campagne</label>
+      <div class="field">
+        <label>État *</label>
+        <select><option>En cours</option><option>Prévu</option><option>Terminé</option></select>
+      </div>
+      <div class="row align-right">
+        <button class="button">Annuler</button>
+        <button class="button button-primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+</div>

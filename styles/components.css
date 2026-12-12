@@ -110,3 +110,9 @@ a.button-danger  { color: var(--error); }
 .table .action  { text-align: right; width: 1%; white-space: nowrap; }                               /* column of a small button */
 .button-small   { height: 32px; padding: 0 12px; }                                                   /* button inside a table row */
 .button-small:focus-visible { padding: 0 11px; }
+
+/* --- Long text and short number fields -------------------------------------- */
+.field textarea { font: inherit; color: var(--text); min-height: 88px; padding: 10px 12px; background: var(--surface);
+                  border: 1px solid var(--border); border-radius: 4px; width: 100%; resize: vertical; }   /* TextBox AcceptsReturn="True" */
+.field textarea:focus { outline: none; border: 2px solid var(--accent); padding: 9px 11px; }
+.field input.short { width: 120px; }                                                                    /* TextBox Width="120" */

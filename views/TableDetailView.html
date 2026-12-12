@@ -1,0 +1,77 @@
+<!-- View: TableDetailView. WPF file: src/Care.Client/Views/TableDetailView.xaml
+     Template: Detail (form). Covers: F25 (create a table), F26 (capacity of the rooms, checked by the application),
+     F27 (modify or cancel a table). Navigation: back to SaturdayView. -->
+<div data-title="Table du samedi 19 décembre 2026" class="column">
+
+  <div class="form">
+
+    <div class="message">Cette table se modifie jusqu'au dimanche 13/12 à 18h, à la demande de son maître de jeu.</div>
+
+    <section class="panel column">
+      <h2 class="title">La table</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Séance *</label>
+          <select><option>Après-midi, de 14h à 19h</option><option>Soir, à partir de 20h</option></select>
+        </div>
+        <div class="field error">
+          <label>Local *</label>
+          <select><option>Local de couture</option><option>Local 2</option><option>Cour</option></select>
+          <span class="hint">Le local de couture accueille déjà 2 tables l'après-midi. Choisissez un autre local.</span>
+        </div>
+        <div class="field">
+          <label>Maître de jeu *</label>
+          <select><option>Thomas Leroy</option><option>Sophie Lambert</option><option>Lucas Petit</option></select>
+          <span class="hint">Seuls les membres maîtres de jeu sont proposés.</span>
+        </div>
+        <div class="field">
+          <label>Jeu *</label>
+          <select><option>Les Brumes d'Orval</option><option>Capitaines des Sept Mers</option><option>Néons et Poussière</option></select>
+        </div>
+        <div class="field">
+          <label>Scénario ou campagne *</label>
+          <select><option>La Tour du guet</option><option>Le Marché noir</option></select>
+          <span class="hint">Ceux que ce maître de jeu maîtrise pour ce jeu.</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Joueurs, minimum *</label>
+          <input class="short" value="3">
+        </div>
+        <div class="field">
+          <label>Joueurs, maximum *</label>
+          <input class="short" value="6">
+        </div>
+      </div>
+      <p class="small muted">De 3 à 6 joueurs. Le maître de jeu n'est pas compté.</p>
+    </section>
+
+    <div class="toolbar">
+      <button class="button button-danger" data-open-dialog="cancel-table">Annuler cette table</button>
+      <div class="row">
+        <a class="button" href="#views/SaturdayView">Fermer sans enregistrer</a>
+        <a class="button button-primary" href="#views/SaturdayView">Enregistrer</a>
+      </div>
+    </div>
+
+    <p class="small muted">Après le dimanche 18h, les champs ne sont plus modifiables. Seule l'annulation reste possible, pour deux motifs : la météo pour la cour, ou l'absence de responsable du jour.</p>
+
+  </div>
+
+  <div class="dialog-backdrop" id="cancel-table">
+    <div class="dialog">
+      <h2 class="title">Annuler cette table ?</h2>
+      <p class="text">Les 5 inscriptions à la table de Thomas Leroy, le samedi 19 décembre après-midi, seront annulées.</p>
+      <div class="field">
+        <label>Motif *</label>
+        <select><option>Demande du maître de jeu</option><option>Météo, pour la cour</option><option>Pas de responsable du jour</option></select>
+      </div>
+      <div class="row align-right">
+        <button class="button" data-close-dialog>Ne pas annuler</button>
+        <a class="button button-danger" href="#views/SaturdayView">Annuler la table</a>
+      </div>
+    </div>
+  </div>
+
+</div>

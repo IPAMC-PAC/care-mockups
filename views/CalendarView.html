@@ -1,0 +1,26 @@
+<!-- View: CalendarView. WPF file: src/Care.Client/Views/CalendarView.xaml
+     Template: List. Covers: F22 (calendar of Saturdays). Navigation: "Ouvrir" opens SaturdayView. -->
+<div data-title="Calendrier des samedis" class="column">
+
+  <div class="toolbar">
+    <div class="row">
+      <div class="field">
+        <label>À partir du</label>
+        <input type="date" value="2026-12-12">
+      </div>
+    </div>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr><th>Samedi</th><th>État</th><th>Responsable du jour</th><th class="number">Tables l'après-midi</th><th class="number">Tables le soir</th><th class="action"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>12/12/2026</td><td><span class="status status-success">Séances prévues</span></td><td>Michel Lemaire</td><td class="number">3</td><td class="number">2</td><td class="action"><a class="button button-small" href="#views/SaturdayView">Ouvrir</a></td></tr>
+      <tr class="selected"><td>19/12/2026</td><td><span class="status status-success">Séances prévues</span></td><td>Anne Collard</td><td class="number">2</td><td class="number">1</td><td class="action"><a class="button button-small" href="#views/SaturdayView">Ouvrir</a></td></tr>
+      <tr><td>26/12/2026</td><td><span class="status">Sans activité : local indisponible</span></td><td></td><td class="number">0</td><td class="number">0</td><td class="action"><a class="button button-small" href="#views/SaturdayView">Ouvrir</a></td></tr>
+      <tr><td>02/01/2027</td><td><span class="status status-info">Responsable du jour à désigner</span></td><td></td><td class="number">1</td><td class="number">0</td><td class="action"><a class="button button-small" href="#views/SaturdayView">Ouvrir</a></td></tr>
+    </tbody>
+  </table>
+
+</div>
