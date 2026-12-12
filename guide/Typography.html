@@ -1,0 +1,41 @@
+<!-- Charter page: typography. 4 text styles, one font. -->
+<div data-title="Charte : typographie" class="column">
+
+  <p class="text guide-intro">Une seule police, Segoe UI, déjà installée sur Windows. Quatre styles de texte, pas un de plus.
+  Si aucun ne convient, c'est qu'il faut revoir l'écran, pas ajouter un style.</p>
+
+  <section class="panel column">
+    <h2 class="title">Les quatre styles</h2>
+    <table class="table">
+      <thead><tr><th>Aperçu</th><th>Classe</th><th>Taille</th><th>Graisse</th><th>À utiliser pour</th></tr></thead>
+      <tbody>
+        <tr><td><span class="title">Membres du club</span></td><td class="guide-name">.title</td><td>20 px</td><td>Demi-gras</td><td>Le titre d'un écran ou d'un panneau</td></tr>
+        <tr><td><span class="text">Lambert Sophie</span></td><td class="guide-name">.text</td><td>14 px</td><td>Normal</td><td>Tout le texte courant</td></tr>
+        <tr><td><span class="text-strong">Sophie Lambert</span></td><td class="guide-name">.text-strong</td><td>14 px</td><td>Demi-gras</td><td>Un nom mis en avant, le texte des boutons</td></tr>
+        <tr><td><span class="small muted">Texte d'aide</span></td><td class="guide-name">.small</td><td>12 px</td><td>Normal</td><td>L'aide ou l'erreur sous un champ</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Titre</h2>
+    <div class="guide-example" data-code>
+      <h2 class="title">Membres du club</h2>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;TextBlock Text="Membres du club" FontSize="20" FontWeight="SemiBold" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Texte et texte discret</h2>
+    <div class="guide-example" data-code>
+      <p class="text">5 personnes affichées</p>
+      <p class="text muted">Aucune modification en attente</p>
+    </div>
+    <p class="small muted">Ajoutez la classe « muted » pour un texte secondaire, en gris.</p>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;TextBlock Text="5 personnes affichées" /&gt;
+&lt;TextBlock Text="Aucune modification en attente" Foreground="{StaticResource TextMutedBrush}" /&gt;</pre>
+  </section>
+
+</div>

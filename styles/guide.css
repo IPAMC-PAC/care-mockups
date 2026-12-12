@@ -1,0 +1,11 @@
+/* Styles used ONLY by the charter pages (folder guide/): colour swatches and code blocks.
+   They document the charter. They are not application components: do not use them in views/. */
+.guide-intro    { max-width: 760px; }
+.guide-example  { padding: 20px; background: var(--background); border: 1px solid var(--border); border-radius: 4px; }
+.guide-label    { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted); margin: 0; }
+.guide-code     { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+                  font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.guide-swatch   { width: 40px; height: 24px; border: 1px solid var(--border); border-radius: 4px; }
+.guide-name     { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; }
+.guide-rules    { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.guide-space    { height: 16px; background: var(--primary); border-radius: 2px; }

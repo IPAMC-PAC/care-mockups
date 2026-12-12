@@ -1,0 +1,63 @@
+<!-- Charter page: spacing and sizes. One short scale, used everywhere. -->
+<div data-title="Charte : espacements et tailles" class="column">
+
+  <p class="text guide-intro">Cinq espacements suffisent pour toute l'application. En cas de doute, prenez 16.
+  Les nombres sont les mêmes dans la maquette (px) et en WPF (Margin, Padding).</p>
+
+  <section class="panel column">
+    <h2 class="title">Les espacements</h2>
+    <table class="table">
+      <thead><tr><th>Aperçu</th><th>Valeur</th><th>À utiliser pour</th><th>En WPF</th></tr></thead>
+      <tbody>
+        <tr><td><div class="guide-space" style="width: 8px"></div></td><td class="guide-name">8</td><td>Entre un point de statut ou une case à cocher et son texte</td><td class="guide-name">Margin="8,0,0,0"</td></tr>
+        <tr><td><div class="guide-space" style="width: 12px"></div></td><td class="guide-name">12</td><td>Entre deux boutons, entre deux éléments d'une même ligne</td><td class="guide-name">Margin="0,0,12,0"</td></tr>
+        <tr><td><div class="guide-space" style="width: 16px"></div></td><td class="guide-name">16</td><td>Entre deux champs ou deux blocs, l'un sous l'autre</td><td class="guide-name">Margin="0,0,0,16"</td></tr>
+        <tr><td><div class="guide-space" style="width: 24px"></div></td><td class="guide-name">24</td><td>À l'intérieur d'un panneau, entre deux panneaux, entre deux colonnes</td><td class="guide-name">Padding="24"</td></tr>
+        <tr><td><div class="guide-space" style="width: 32px"></div></td><td class="guide-name">32</td><td>Entre le bord de la fenêtre et le contenu de l'écran</td><td class="guide-name">Margin="32"</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">Seule exception : 6 entre un libellé et son champ, déjà réglé dans le composant.</p>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Les tailles fixes</h2>
+    <table class="table">
+      <thead><tr><th>Élément</th><th>Valeur</th><th>En WPF</th></tr></thead>
+      <tbody>
+        <tr><td>Hauteur d'un bouton et d'un champ</td><td class="guide-name">40</td><td class="guide-name">Height="40"</td></tr>
+        <tr><td>Coins arrondis, partout</td><td class="guide-name">4</td><td class="guide-name">CornerRadius="4"</td></tr>
+        <tr><td>Bordure, partout</td><td class="guide-name">1</td><td class="guide-name">BorderThickness="1"</td></tr>
+        <tr><td>Largeur du menu</td><td class="guide-name">220</td><td class="guide-name">ColumnDefinition Width="220"</td></tr>
+        <tr><td>Largeur d'une fiche à côté d'une liste</td><td class="guide-name">360</td><td class="guide-name">ColumnDefinition Width="360"</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Le panneau</h2>
+    <p class="text">Le cadre blanc qui regroupe un formulaire ou une fiche. Marge intérieure de 24, bordure de 1, coins de 4.</p>
+    <div class="guide-example" data-code>
+      <div class="panel column">
+        <p class="text-strong">Sophie Lambert</p>
+        <p class="text">Membre ordinaire</p>
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}"
+        BorderThickness="1" CornerRadius="4" Padding="24"&gt;
+    &lt;StackPanel&gt;
+        ...
+    &lt;/StackPanel&gt;
+&lt;/Border&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Ce qu'on ne fait jamais</h2>
+    <ul class="guide-rules">
+      <li>Pas d'ombre, pas de dégradé, pas d'animation.</li>
+      <li>Pas d'autre valeur d'espacement que celles de cette page.</li>
+      <li>Pas de code de couleur écrit dans un écran.</li>
+    </ul>
+  </section>
+
+</div>

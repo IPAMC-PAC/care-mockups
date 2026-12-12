@@ -1,0 +1,21 @@
+/* Colours of the CARE component charter ("ink blue" style, validated on 08/12/2026).
+   Each variable matches a brush of the same name in the WPF application:
+   --primary  ->  <SolidColorBrush x:Key="PrimaryBrush" Color="#1F3A5F" />            */
+:root {
+  --primary: #1F3A5F;
+  --primary-hover: #172C49;
+  --primary-light: #F1F2F4;
+  --accent: #1F3A5F;
+  --accent-light: #E9EEF4;
+  --background: #F6F7F8;
+  --surface: #FFFFFF;
+  --border: #D5D9DF;
+  --text: #1A1D21;
+  --text-muted: #5A626D;
+  --text-on-color: #FFFFFF;
+  --disabled-background: #E9EBEE;
+  --disabled-text: #9AA1AB;
+  --success: #2E6B4E;
+  --error: #9F2F2F;
+  --error-light: #F7ECEC;
+}

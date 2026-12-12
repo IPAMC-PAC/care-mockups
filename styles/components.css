@@ -1,0 +1,92 @@
+/* Components of the CARE charter.
+   CSS limited on purpose: plain background, border, 4 px corners.
+   Forbidden: shadows, gradients, animations, transitions (not available simply in WPF).
+   Each class has the name of the future XAML style: .button-primary -> PrimaryButton */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 20px; color: var(--text); background: var(--background); }
+
+/* --- Text: 4 styles ------------------------------------------------ */
+.title       { font-size: 20px; line-height: 28px; font-weight: 600; margin: 0; }
+.text       { font-size: 14px; line-height: 20px; margin: 0; }
+.text-strong  { font-size: 14px; line-height: 20px; font-weight: 600; margin: 0; }
+.small       { font-size: 12px; line-height: 16px; margin: 0; }
+.muted     { color: var(--text-muted); }
+a            { color: var(--primary); font-weight: 600; }
+
+/* --- Layout: only what exists in WPF ----- --------------------- */
+.column   { display: flex; flex-direction: column; gap: 16px; }   /* vertical StackPanel   */
+.row     { display: flex; flex-direction: row; gap: 12px; align-items: center; } /* horizontal StackPanel */
+.align-right  { justify-content: flex-end; }                          /* HorizontalAlignment="Right" */
+.space-between    { justify-content: space-between; }                     /* DockPanel             */
+.grid-2  { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }      /* Grid, 2 columns */
+.grid-list-detail { display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start; } /* Grid: * and 360 */
+.panel   { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 24px; } /* Border */
+
+/* --- Buttons ---------------------------------------------------------- */
+.button { font: inherit; font-weight: 600; height: 40px; padding: 0 16px; border-radius: 4px; cursor: pointer;
+          background: var(--surface); color: var(--text); border: 1px solid var(--border); }          /* Secondary = default button */
+.button:hover            { background: var(--primary-light); }
+.button:focus-visible    { outline: none; border: 2px solid var(--accent); padding: 0 15px; }
+.button-primary        { background: var(--primary); color: var(--text-on-color); border-color: var(--primary); }
+.button-primary:hover  { background: var(--primary-hover); border-color: var(--primary-hover); }
+.button-primary:focus-visible { border-color: var(--text); }
+.button-danger           { background: var(--surface); color: var(--error); border-color: var(--error); }
+.button-danger:hover     { background: var(--error-light); }
+.button-danger:focus-visible { border-color: var(--error); }
+.button:disabled, .button:disabled:hover { background: var(--disabled-background); color: var(--disabled-text); border-color: var(--disabled-background); cursor: default; }
+
+/* --- Forms ------------------------------------------------------------ */
+.field          { display: flex; flex-direction: column; gap: 6px; }
+.field label    { color: var(--text-muted); }
+.field input, .field select { font: inherit; color: var(--text); height: 40px; padding: 0 12px; background: var(--surface);
+                  border: 1px solid var(--border); border-radius: 4px; width: 100%; }
+.field input:focus, .field select:focus { outline: none; border: 2px solid var(--accent); padding: 0 11px; }
+.field .hint    { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.field.error input, .field.error select { border-color: var(--error); }
+.field.error .hint { color: var(--error); }
+.field input:disabled, .field select:disabled { background: var(--disabled-background); color: var(--disabled-text); border-color: var(--disabled-background); }
+.checkbox           { display: flex; align-items: center; gap: 8px; }
+.checkbox input     { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+
+/* --- Tables ------------------------------------------------------------ */
+.table        { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface);
+                  border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.table th     { text-align: left; font-weight: 600; color: var(--text-muted); background: var(--background); }
+.table th, .table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.table tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover td { background: var(--primary-light); }
+.table tbody tr.selected td { background: var(--accent-light); }
+.table .number { text-align: right; }                    /* amounts and numbers on the right */
+.table .empty   { text-align: center; color: var(--text-muted); padding: 32px 16px; }
+
+/* --- Statuses: a coloured dot + a word ---- ---------------------------- */
+.status         { display: inline-flex; align-items: center; gap: 8px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--disabled-text); } /* Ellipse */
+.status-info::before { background: var(--primary); }
+.status-success::before      { background: var(--success); }
+.status-error::before      { background: var(--error); }
+
+/* --- Messages: white box + coloured bar ---- -------------------------- */
+.message        { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--surface);
+                  border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 4px; }
+.message::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex: none; }
+.message-success { border-left-color: var(--success); }  .message-success::before { background: var(--success); }
+.message-error { border-left-color: var(--error); }  .message-error::before { background: var(--error); }
+
+/* --- Search bar above a table: a text box and a button ------------------- */
+.search         { display: flex; gap: 12px; align-items: center; }                 /* horizontal StackPanel */
+.search input   { font: inherit; color: var(--text); height: 40px; padding: 0 12px; width: 320px; background: var(--surface);
+                  border: 1px solid var(--border); border-radius: 4px; }
+.search input:focus { outline: none; border: 2px solid var(--accent); padding: 0 11px; }
+
+/* --- Amount field: numbers on the right ----------------------------------- */
+.field input.amount { text-align: right; width: 160px; }
+
+/* --- Confirmation dialog (only for danger actions) ------------------------ */
+.dialog         { width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+                  padding: 24px; display: flex; flex-direction: column; gap: 16px; }          /* WPF: a small Window opened with ShowDialog() */
+/* The backdrop only exists in the mockup: it imitates a WPF modal window, which blocks the screen behind it. */
+.dialog-backdrop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: none; align-items: center; justify-content: center;
+                  background: rgba(26, 29, 33, 0.4); }
+.dialog-backdrop.open { display: flex; }

@@ -1,0 +1,49 @@
+<!-- Charter page: colours. The swatch and the hex code are filled in by js/navigation.js from styles/colors.css. -->
+<div data-title="Charte : couleurs" class="column">
+
+  <p class="text guide-intro">Une seule couleur principale, le bleu encre, plus des gris et deux couleurs de signal.
+  On n'écrit jamais un code de couleur dans un écran : on utilise toujours son nom.</p>
+
+  <section class="panel column">
+    <h2 class="title">Les couleurs de tous les jours</h2>
+    <table class="table">
+      <thead><tr><th>Aperçu</th><th>Nom dans la maquette</th><th>Nom en WPF</th><th>Code</th><th>À utiliser pour</th></tr></thead>
+      <tbody>
+        <tr data-color="--primary"><td></td><td></td><td></td><td></td><td>Le bouton principal, les liens, l'élément actif du menu</td></tr>
+        <tr data-color="--background"><td></td><td></td><td></td><td></td><td>Le fond de la fenêtre</td></tr>
+        <tr data-color="--surface"><td></td><td></td><td></td><td></td><td>Le fond des panneaux, des champs et des tableaux</td></tr>
+        <tr data-color="--border"><td></td><td></td><td></td><td></td><td>Toutes les bordures et les lignes de séparation</td></tr>
+        <tr data-color="--text"><td></td><td></td><td></td><td></td><td>Le texte courant</td></tr>
+        <tr data-color="--text-muted"><td></td><td></td><td></td><td></td><td>Les libellés des champs, les aides, les en-têtes de tableau</td></tr>
+        <tr data-color="--success"><td></td><td></td><td></td><td></td><td>Ce qui a réussi ou qui est en ordre</td></tr>
+        <tr data-color="--error"><td></td><td></td><td></td><td></td><td>Les erreurs et le bouton de suppression</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Les couleurs d'état</h2>
+    <p class="small muted">Elles sont déjà utilisées dans les composants. Vous n'aurez presque jamais à les écrire vous-même.</p>
+    <table class="table">
+      <thead><tr><th>Aperçu</th><th>Nom dans la maquette</th><th>Nom en WPF</th><th>Code</th><th>À utiliser pour</th></tr></thead>
+      <tbody>
+        <tr data-color="--primary-hover"><td></td><td></td><td></td><td></td><td>Le bouton principal survolé</td></tr>
+        <tr data-color="--primary-light"><td></td><td></td><td></td><td></td><td>Une ligne ou un bouton secondaire survolé</td></tr>
+        <tr data-color="--accent-light"><td></td><td></td><td></td><td></td><td>La ligne sélectionnée d'un tableau, l'élément actif du menu</td></tr>
+        <tr data-color="--error-light"><td></td><td></td><td></td><td></td><td>Le bouton de suppression survolé</td></tr>
+        <tr data-color="--disabled-background"><td></td><td></td><td></td><td></td><td>Le fond d'un élément désactivé</td></tr>
+        <tr data-color="--disabled-text"><td></td><td></td><td></td><td></td><td>Le texte d'un élément désactivé</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Comment écrire une couleur</h2>
+    <p class="guide-label">Dans une maquette (CSS)</p>
+    <pre class="guide-code">color: var(--primary);</pre>
+    <p class="guide-label">Dans l'application (XAML)</p>
+    <pre class="guide-code">Foreground="{StaticResource PrimaryBrush}"</pre>
+    <p class="small muted">La règle : le nom WPF est le nom de la maquette, en PascalCase, suivi de « Brush ».</p>
+  </section>
+
+</div>

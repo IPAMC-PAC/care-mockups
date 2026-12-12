@@ -1,0 +1,68 @@
+<!-- Charter page: confirmation dialog. Each example shows its code automatically (attribute data-code). -->
+<div data-title="Charte : modale de confirmation" class="column">
+
+  <p class="text guide-intro">Une seule modale dans toute l'application : la confirmation avant une action de danger.
+  On ne s'en sert pas pour un formulaire ni pour un simple message.</p>
+
+  <section class="panel column">
+    <h2 class="title">La modale</h2>
+    <p class="text">Le titre est une question. Le texte dit ce qui va se passer. Le bouton reprend le verbe du titre, jamais « OK » ni « Oui ».</p>
+    <div class="guide-example" data-code>
+      <div class="dialog">
+        <h2 class="title">Désactiver ce membre ?</h2>
+        <p class="text">Lucas Petit ne pourra plus s'inscrire aux tables. Sa fiche et son historique sont conservés.</p>
+        <div class="row align-right">
+          <button class="button">Annuler</button>
+          <button class="button button-danger">Désactiver</button>
+        </div>
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;!-- ConfirmDialog.xaml : une petite Window, ouverte avec ShowDialog() --&gt;
+&lt;Window Width="440" SizeToContent="Height" WindowStartupLocation="CenterOwner" ResizeMode="NoResize"&gt;
+    &lt;StackPanel Margin="24"&gt;
+        &lt;TextBlock Text="Désactiver ce membre ?" FontSize="20" FontWeight="SemiBold" /&gt;
+        &lt;TextBlock Text="Lucas Petit ne pourra plus s'inscrire aux tables." TextWrapping="Wrap" Margin="0,16" /&gt;
+        &lt;StackPanel Orientation="Horizontal" HorizontalAlignment="Right"&gt;
+            &lt;Button Content="Annuler" IsCancel="True" Margin="0,0,12,0" /&gt;
+            &lt;Button Content="Désactiver" Style="{StaticResource DangerButton}" /&gt;
+        &lt;/StackPanel&gt;
+    &lt;/StackPanel&gt;
+&lt;/Window&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">La modale en situation</h2>
+    <p class="text">Dans un écran, la modale est cachée et s'ouvre au clic. Essayez :</p>
+    <div class="guide-example" data-code>
+      <button class="button button-danger" data-open-dialog="confirm-delete">Supprimer la table</button>
+
+      <div class="dialog-backdrop" id="confirm-delete">
+        <div class="dialog">
+          <h2 class="title">Supprimer cette table ?</h2>
+          <p class="text">Les 4 inscriptions à la table du samedi 19 décembre seront annulées.</p>
+          <div class="row align-right">
+            <button class="button" data-close-dialog>Annuler</button>
+            <button class="button button-danger" data-close-dialog>Supprimer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="small muted">« data-open-dialog » donne l'identifiant de la modale à ouvrir. « data-close-dialog » la referme. Le fond gris n'existe que dans la maquette : il imite la fenêtre WPF, qui bloque l'écran derrière elle.</p>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Mesures</h2>
+    <table class="table">
+      <thead><tr><th>Élément</th><th>Valeur</th><th>En WPF</th></tr></thead>
+      <tbody>
+        <tr><td>Largeur</td><td class="guide-name">440</td><td class="guide-name">Width="440"</td></tr>
+        <tr><td>Marge intérieure</td><td class="guide-name">24</td><td class="guide-name">Margin="24"</td></tr>
+        <tr><td>Espace entre le titre, le texte et les boutons</td><td class="guide-name">16</td><td class="guide-name">Margin="0,16"</td></tr>
+        <tr><td>Espace entre les deux boutons</td><td class="guide-name">12</td><td class="guide-name">Margin="0,0,12,0"</td></tr>
+        <tr><td>Bordure et coins</td><td class="guide-name">1 et 4</td><td class="guide-name">ceux de la fenêtre Windows</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>

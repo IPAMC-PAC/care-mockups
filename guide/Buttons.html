@@ -1,0 +1,79 @@
+<!-- Charter page: buttons. Each example shows its code automatically (attribute data-code). -->
+<div data-title="Charte : boutons" class="column">
+
+  <p class="text guide-intro">Trois boutons, une seule taille. Pour en utiliser un : copiez le code sous l'exemple et changez le texte.</p>
+
+  <section class="panel column">
+    <h2 class="title">Bouton principal</h2>
+    <p class="text">L'action attendue sur l'écran : Enregistrer, Ajouter, Valider. <span class="text-strong">Un seul par écran.</span></p>
+    <div class="guide-example" data-code>
+      <button class="button button-primary">Enregistrer</button>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;Button Content="Enregistrer" Style="{StaticResource PrimaryButton}" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Bouton secondaire</h2>
+    <p class="text">Toutes les autres actions : Annuler, Fermer, Rechercher.</p>
+    <div class="guide-example" data-code>
+      <button class="button">Annuler</button>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;Button Content="Annuler" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Bouton de danger</h2>
+    <p class="text">Une action qu'on ne refait pas facilement : Supprimer, Désactiver. Elle demande toujours une confirmation.</p>
+    <div class="guide-example" data-code>
+      <button class="button button-danger">Supprimer</button>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;Button Content="Supprimer" Style="{StaticResource DangerButton}" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Bouton désactivé</h2>
+    <p class="text">L'action existe mais n'est pas possible pour l'instant. N'importe lequel des trois boutons peut être désactivé.</p>
+    <div class="guide-example" data-code>
+      <button class="button button-primary" disabled>Enregistrer</button>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;Button Content="Enregistrer" Style="{StaticResource PrimaryButton}" IsEnabled="False" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Placer les boutons</h2>
+    <p class="text">En bas à droite d'un formulaire, le bouton principal en dernier.</p>
+    <div class="guide-example" data-code>
+      <div class="row align-right">
+        <button class="button">Annuler</button>
+        <button class="button button-primary">Enregistrer</button>
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;StackPanel Orientation="Horizontal" HorizontalAlignment="Right"&gt;
+    &lt;Button Content="Annuler" Margin="0,0,12,0" /&gt;
+    &lt;Button Content="Enregistrer" Style="{StaticResource PrimaryButton}" /&gt;
+&lt;/StackPanel&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Mesures</h2>
+    <p class="small muted">Les nombres sont les mêmes dans la maquette (px) et en WPF. Ils sont déjà dans les styles : cette table sert à vérifier ou à créer un composant proche.</p>
+    <table class="table">
+      <thead><tr><th>Élément</th><th>Valeur</th><th>En WPF</th></tr></thead>
+      <tbody>
+        <tr><td>Hauteur</td><td class="guide-name">40</td><td class="guide-name">Height="40"</td></tr>
+        <tr><td>Marge intérieure gauche et droite</td><td class="guide-name">16</td><td class="guide-name">Padding="16,0"</td></tr>
+        <tr><td>Bordure</td><td class="guide-name">1</td><td class="guide-name">BorderThickness="1"</td></tr>
+        <tr><td>Coins</td><td class="guide-name">4</td><td class="guide-name">CornerRadius="4"</td></tr>
+        <tr><td>Texte</td><td class="guide-name">14, demi-gras</td><td class="guide-name">FontSize="14" FontWeight="SemiBold"</td></tr>
+        <tr><td>Espace entre deux boutons</td><td class="guide-name">12</td><td class="guide-name">Margin="0,0,12,0"</td></tr>
+        <tr><td>Bordure quand le bouton a le focus</td><td class="guide-name">2</td><td class="guide-name">BorderThickness="2"</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>

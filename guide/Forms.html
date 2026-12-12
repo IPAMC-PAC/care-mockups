@@ -1,0 +1,144 @@
+<!-- Charter page: forms. Each example shows its code automatically (attribute data-code). -->
+<div data-title="Charte : formulaires" class="column">
+
+  <p class="text guide-intro">Le libellé est toujours au-dessus du champ. Un astérisque signale un champ obligatoire.
+  Pour ajouter un champ à un écran : copiez le code sous l'exemple, puis changez le libellé.</p>
+
+  <section class="panel column">
+    <h2 class="title">Champ de texte</h2>
+    <div class="guide-example" data-code>
+      <div class="field">
+        <label>Pseudonyme</label>
+        <input value="Lunaris">
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;TextBlock Text="Pseudonyme" Foreground="{StaticResource TextMutedBrush}" /&gt;
+&lt;TextBox Text="{Binding Nickname}" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Champ obligatoire avec un texte d'aide</h2>
+    <div class="guide-example" data-code>
+      <div class="field">
+        <label>E-mail *</label>
+        <input value="sophie.lambert@exemple.be">
+        <span class="hint">Sert uniquement aux rappels du club.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Champ en erreur</h2>
+    <p class="text">Ajoutez la classe « error » au champ. Le message dit ce qui ne va pas et comment corriger.</p>
+    <div class="guide-example" data-code>
+      <div class="field error">
+        <label>E-mail *</label>
+        <input value="sophie.lambert">
+        <span class="hint">Adresse incomplète : il manque le « @ ».</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Liste déroulante</h2>
+    <div class="guide-example" data-code>
+      <div class="field">
+        <label>Type de personne *</label>
+        <select>
+          <option>Membre ordinaire</option>
+          <option>Invité</option>
+        </select>
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;TextBlock Text="Type de personne *" Foreground="{StaticResource TextMutedBrush}" /&gt;
+&lt;ComboBox ItemsSource="{Binding PersonTypes}" SelectedItem="{Binding SelectedPersonType}" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Case à cocher</h2>
+    <div class="guide-example" data-code>
+      <label class="checkbox"><input type="checkbox" checked> Peut être responsable du local</label>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;CheckBox Content="Peut être responsable du local" IsChecked="{Binding CanBeRoomManager}" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Champ de date</h2>
+    <p class="text">Pour toute date : naissance, inscription, jour d'une table. On ne fait jamais taper une date dans un champ de texte.</p>
+    <div class="guide-example" data-code>
+      <div class="field">
+        <label>Date d'inscription *</label>
+        <input type="date" value="2026-12-12">
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;TextBlock Text="Date d'inscription *" Foreground="{StaticResource TextMutedBrush}" /&gt;
+&lt;DatePicker SelectedDate="{Binding RegistrationDate}" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Champ de montant</h2>
+    <p class="text">Pour un montant en euros. L'unité est dans le libellé, le nombre est aligné à droite, le champ est étroit.</p>
+    <div class="guide-example" data-code>
+      <div class="field">
+        <label>Montant payé (€) *</label>
+        <input class="amount" value="12,50">
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;TextBlock Text="Montant payé (€) *" Foreground="{StaticResource TextMutedBrush}" /&gt;
+&lt;TextBox Text="{Binding PaidAmount}" Width="160" HorizontalAlignment="Left" TextAlignment="Right" /&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Champ désactivé</h2>
+    <div class="guide-example" data-code>
+      <div class="field">
+        <label>Numéro de membre</label>
+        <input value="0042" disabled>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Deux champs côte à côte</h2>
+    <div class="guide-example" data-code>
+      <div class="grid-2">
+        <div class="field">
+          <label>Nom *</label>
+          <input value="Lambert">
+        </div>
+        <div class="field">
+          <label>Prénom *</label>
+          <input value="Sophie">
+        </div>
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">Un Grid avec deux colonnes de largeur « * ».</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Mesures</h2>
+    <p class="small muted">Les nombres sont les mêmes dans la maquette (px) et en WPF. Ils sont déjà dans les styles : cette table sert à vérifier ou à créer un composant proche.</p>
+    <table class="table">
+      <thead><tr><th>Élément</th><th>Valeur</th><th>En WPF</th></tr></thead>
+      <tbody>
+        <tr><td>Hauteur du champ</td><td class="guide-name">40</td><td class="guide-name">Height="40"</td></tr>
+        <tr><td>Marge intérieure gauche et droite</td><td class="guide-name">12</td><td class="guide-name">Padding="12,0"</td></tr>
+        <tr><td>Bordure</td><td class="guide-name">1 (2 quand le champ a le focus)</td><td class="guide-name">BorderThickness="1"</td></tr>
+        <tr><td>Coins</td><td class="guide-name">4</td><td class="guide-name">CornerRadius="4"</td></tr>
+        <tr><td>Espace entre le libellé et le champ</td><td class="guide-name">6</td><td class="guide-name">Margin="0,0,0,6"</td></tr>
+        <tr><td>Espace entre le champ et son aide</td><td class="guide-name">6</td><td class="guide-name">Margin="0,6,0,0"</td></tr>
+        <tr><td>Texte d'aide ou d'erreur</td><td class="guide-name">12</td><td class="guide-name">FontSize="12"</td></tr>
+        <tr><td>Espace entre deux champs, l'un sous l'autre</td><td class="guide-name">16</td><td class="guide-name">Margin="0,0,0,16"</td></tr>
+        <tr><td>Espace entre deux champs côte à côte</td><td class="guide-name">24</td><td class="guide-name">Margin="0,0,24,0"</td></tr>
+        <tr><td>Case à cocher</td><td class="guide-name">18 × 18, texte à 8</td><td class="guide-name">Margin="8,0,0,0"</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>

@@ -1,0 +1,56 @@
+<!-- Charter page: messages. Each example shows its code automatically (attribute data-code). -->
+<div data-title="Charte : messages" class="column">
+
+  <p class="text guide-intro">Trois messages seulement. Ils s'affichent en haut de l'écran, sous le titre.
+  Il n'y a pas d'avertissement jaune : soit on informe, soit c'est une erreur.</p>
+
+  <section class="panel column">
+    <h2 class="title">Information</h2>
+    <p class="text">Une chose à savoir, sans rien à corriger.</p>
+    <div class="guide-example" data-code>
+      <div class="message">Les inscriptions à la table sont closes depuis jeudi 18h.</div>
+    </div>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Succès</h2>
+    <p class="text">L'action demandée a réussi. Le message dit ce qui a été fait.</p>
+    <div class="guide-example" data-code>
+      <div class="message message-success">Le paiement de la cotisation est enregistré.</div>
+    </div>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Erreur</h2>
+    <p class="text">L'action a échoué. Le message dit ce qui s'est passé et quoi faire ensuite.</p>
+    <div class="guide-example" data-code>
+      <div class="message message-error">La connexion est interrompue. Votre saisie est conservée : réessayez dans un instant.</div>
+    </div>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">En WPF</h2>
+    <pre class="guide-code">&lt;Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource SuccessBrush}"
+        BorderThickness="3,1,1,1" CornerRadius="4" Padding="14,11"&gt;
+    &lt;TextBlock Text="Le paiement de la cotisation est enregistré." /&gt;
+&lt;/Border&gt;</pre>
+    <p class="small muted">En WPF, la bordure entière prend la couleur du message. C'est une simplification acceptée.</p>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Mesures</h2>
+    <p class="small muted">Les nombres sont les mêmes dans la maquette (px) et en WPF. Ils sont déjà dans les styles : cette table sert à vérifier ou à créer un composant proche.</p>
+    <table class="table">
+      <thead><tr><th>Élément</th><th>Valeur</th><th>En WPF</th></tr></thead>
+      <tbody>
+        <tr><td>Marge intérieure</td><td class="guide-name">11 en haut et en bas, 14 sur les côtés</td><td class="guide-name">Padding="14,11"</td></tr>
+        <tr><td>Barre de couleur à gauche</td><td class="guide-name">3</td><td class="guide-name">BorderThickness="3,1,1,1"</td></tr>
+        <tr><td>Bordure des autres côtés</td><td class="guide-name">1</td><td class="guide-name">BorderThickness="3,1,1,1"</td></tr>
+        <tr><td>Coins</td><td class="guide-name">4</td><td class="guide-name">CornerRadius="4"</td></tr>
+        <tr><td>Point de couleur</td><td class="guide-name">8 × 8, texte à 10</td><td class="guide-name">Width="8" Height="8"</td></tr>
+        <tr><td>Espace sous le message</td><td class="guide-name">16</td><td class="guide-name">Margin="0,0,0,16"</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>

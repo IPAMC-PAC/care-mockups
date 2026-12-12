@@ -1,0 +1,100 @@
+<!-- Charter page: tables and statuses. Each example shows its code automatically (attribute data-code). -->
+<div data-title="Charte : tableaux et statuts" class="column">
+
+  <p class="text guide-intro">Un tableau sert à lire et à choisir une ligne. On ne modifie jamais dans le tableau :
+  la modification se fait dans un formulaire, à côté ou dans un autre écran.</p>
+
+  <section class="panel column">
+    <h2 class="title">Recherche au-dessus d'un tableau</h2>
+    <p class="text">Un champ et un bouton, toujours au-dessus du tableau, à gauche. Le texte gris dit ce qu'on peut chercher.</p>
+    <div class="guide-example" data-code>
+      <div class="search">
+        <input placeholder="Nom, prénom ou pseudonyme">
+        <button class="button">Rechercher</button>
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;StackPanel Orientation="Horizontal"&gt;
+    &lt;TextBox Width="320" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" /&gt;
+    &lt;Button Content="Rechercher" Command="{Binding LoadMembersCommand}" Margin="12,0,0,0" /&gt;
+&lt;/StackPanel&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Tableau</h2>
+    <p class="text">La classe « selected » marque la ligne choisie. La classe « number » aligne les montants à droite.</p>
+    <div class="guide-example" data-code>
+      <table class="table">
+        <thead>
+          <tr><th>Nom</th><th>Type</th><th class="number">Ardoise</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dupont Jean</td><td>Membre ordinaire</td><td class="number">0,00 €</td></tr>
+          <tr class="selected"><td>Lambert Sophie</td><td>Membre ordinaire</td><td class="number">12,50 €</td></tr>
+          <tr><td>Simon Emma</td><td>Invitée</td><td class="number">0,00 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;DataGrid ItemsSource="{Binding Members}" SelectedItem="{Binding SelectedMember}"
+          AutoGenerateColumns="False" IsReadOnly="True"&gt;
+    &lt;DataGrid.Columns&gt;
+        &lt;DataGridTextColumn Header="Nom" Binding="{Binding FullName}" Width="*" /&gt;
+        &lt;DataGridTextColumn Header="Type" Binding="{Binding PersonType}" Width="*" /&gt;
+        &lt;DataGridTextColumn Header="Ardoise" Binding="{Binding TabBalance}" Width="120" /&gt;
+    &lt;/DataGrid.Columns&gt;
+&lt;/DataGrid&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Tableau vide</h2>
+    <p class="text">Un tableau vide explique toujours pourquoi il est vide.</p>
+    <div class="guide-example" data-code>
+      <table class="table">
+        <thead>
+          <tr><th>Nom</th><th>Type</th><th class="number">Ardoise</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3" class="empty">Aucune personne ne correspond à la recherche.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Statuts</h2>
+    <p class="text">Un point de couleur suivi d'un mot. La couleur ne suffit jamais seule : le mot dit toujours l'état.</p>
+    <div class="guide-example" data-code>
+      <div class="row">
+        <span class="status status-success">Payée</span>
+        <span class="status status-info">À payer</span>
+        <span class="status status-error">En retard</span>
+        <span class="status">Sans objet</span>
+      </div>
+    </div>
+    <p class="guide-label">En WPF</p>
+    <pre class="guide-code">&lt;StackPanel Orientation="Horizontal"&gt;
+    &lt;Ellipse Width="8" Height="8" Fill="{StaticResource SuccessBrush}" Margin="0,0,8,0" /&gt;
+    &lt;TextBlock Text="Payée" /&gt;
+&lt;/StackPanel&gt;</pre>
+  </section>
+
+  <section class="panel column">
+    <h2 class="title">Mesures</h2>
+    <p class="small muted">Les nombres sont les mêmes dans la maquette (px) et en WPF. Ils sont déjà dans les styles : cette table sert à vérifier ou à créer un composant proche.</p>
+    <table class="table">
+      <thead><tr><th>Élément</th><th>Valeur</th><th>En WPF</th></tr></thead>
+      <tbody>
+        <tr><td>Marge intérieure d'une cellule</td><td class="guide-name">12 en haut et en bas, 16 sur les côtés</td><td class="guide-name">Padding="16,12"</td></tr>
+        <tr><td>Hauteur d'une ligne</td><td class="guide-name">45</td><td class="guide-name">RowHeight="45"</td></tr>
+        <tr><td>Bordure et lignes de séparation</td><td class="guide-name">1</td><td class="guide-name">BorderThickness="1"</td></tr>
+        <tr><td>Coins du tableau</td><td class="guide-name">4</td><td class="guide-name">CornerRadius="4"</td></tr>
+        <tr><td>En-tête</td><td class="guide-name">14, demi-gras, gris, sur le fond de la fenêtre</td><td class="guide-name">TextMutedBrush sur BackgroundBrush</td></tr>
+        <tr><td>Ligne sélectionnée</td><td class="guide-name">fond bleu très clair</td><td class="guide-name">AccentLightBrush</td></tr>
+        <tr><td>Texte du tableau vide</td><td class="guide-name">centré, 32 au-dessus et en dessous</td><td class="guide-name">Margin="0,32"</td></tr>
+        <tr><td>Point d'un statut</td><td class="guide-name">8 × 8, texte à 8</td><td class="guide-name">Width="8" Height="8"</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
