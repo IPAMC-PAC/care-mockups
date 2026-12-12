@@ -1,37 +1,33 @@
-<!-- View: MemberListView (example screen). WPF file: src/Care.Client/Views/MemberListView.xaml
-     Not a validated screen: it only shows the method. Displayed text stays in French. -->
-<div data-title="Membres du club" class="column">
+<!-- View: MemberListView. WPF file: src/Care.Client/Views/MemberListView.xaml
+     Template: List. Covers: F16 (search a person), F09 (find the records to complete after the import).
+     Navigation: a row or "Ajouter une personne" opens PersonDetailView. -->
+<div data-title="Personnes" class="column">
 
-  <div class="row space-between">
-    <p class="text muted">5 personnes affichées</p>
-    <button class="button button-primary">Ajouter une personne</button>
-  </div>
-
-  <div class="message message-success">La cotisation de Sophie Lambert est enregistrée.</div>
-
-  <div class="grid-list-detail">
-    <table class="table">
-      <thead><tr><th>Nom</th><th>Type</th><th>Cotisation</th><th class="number">Ardoise</th></tr></thead>
-      <tbody>
-        <tr><td>Dupont Jean</td><td>Membre ordinaire</td><td><span class="status status-success">Payée</span></td><td class="number">0,00 €</td></tr>
-        <tr class="selected"><td>Lambert Sophie</td><td>Membre ordinaire</td><td><span class="status status-success">Payée</span></td><td class="number">12,50 €</td></tr>
-        <tr><td>Leroy Thomas</td><td>Membre ordinaire</td><td><span class="status status-info">À payer</span></td><td class="number">3,00 €</td></tr>
-        <tr><td>Petit Lucas</td><td>Membre ordinaire</td><td><span class="status status-error">En retard</span></td><td class="number">27,80 €</td></tr>
-        <tr><td>Simon Emma</td><td>Invitée</td><td><span class="status">Sans objet</span></td><td class="number">0,00 €</td></tr>
-      </tbody>
-    </table>
-
-    <div class="panel column">
-      <p class="text-strong">Sophie Lambert</p>
-      <div class="field"><label>Pseudonyme</label><input value="Lunaris"></div>
-      <div class="field"><label>E-mail *</label><input value="sophie.lambert@exemple.be"></div>
-      <div class="field"><label>Type de personne *</label><select><option>Membre ordinaire</option><option>Invité</option></select></div>
-      <label class="checkbox"><input type="checkbox" checked> Peut être responsable du local</label>
-      <div class="row align-right">
-        <button class="button">Annuler</button>
-        <button class="button button-primary">Enregistrer</button>
+  <div class="toolbar">
+    <div class="row">
+      <div class="search">
+        <input placeholder="Nom, prénom ou pseudonyme" value="la">
+        <button class="button">Rechercher</button>
       </div>
+      <label class="checkbox"><input type="checkbox"> Fiches à compléter seulement</label>
     </div>
+    <a class="button button-primary" href="#views/PersonDetailView">Ajouter une personne</a>
   </div>
+
+  <p class="text muted">4 personnes trouvées</p>
+
+  <table class="table">
+    <thead>
+      <tr><th>Nom</th><th>Prénom</th><th>Pseudonymes</th><th>Type</th><th>Fiche</th><th class="action"></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Lambert</td><td>Sophie</td><td>Lunaris</td><td>Membre</td><td><span class="status status-success">Complète</span></td><td class="action"><a class="button button-small" href="#views/PersonDetailView">Ouvrir</a></td></tr>
+      <tr class="selected"><td>Marchal</td><td>Élise</td><td>Brindille, Élya</td><td>Membre</td><td><span class="status status-success">Complète</span></td><td class="action"><a class="button button-small" href="#views/PersonDetailView">Ouvrir</a></td></tr>
+      <tr><td>Blanchard</td><td>Nicolas</td><td></td><td>Membre</td><td><span class="status status-info">À compléter</span></td><td class="action"><a class="button button-small" href="#views/PersonDetailView">Ouvrir</a></td></tr>
+      <tr><td></td><td></td><td>Vlad le Rouge</td><td>Invité</td><td><span class="status status-success">Complète</span></td><td class="action"><a class="button button-small" href="#views/PersonDetailView">Ouvrir</a></td></tr>
+    </tbody>
+  </table>
+
+  <p class="small muted">« À compléter » : fiche reprise des anciennes données du club, à laquelle il manque une information obligatoire.</p>
 
 </div>

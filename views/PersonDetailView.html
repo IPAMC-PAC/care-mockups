@@ -1,0 +1,161 @@
+<!-- View: PersonDetailView. WPF file: src/Care.Client/Views/PersonDetailView.xaml
+     Template: Detail (form). One screen for a member and for a non-member: the type shows or hides some panels.
+     Covers: F11 (member record), F12 (pseudonyms), F13 (age and companions), F14 (non-member), F15 (guest already came),
+             F17 (game master), F43 (membership fee, calculated).
+     Navigation: "Annuler" and "Enregistrer" go back to MemberListView. -->
+<div data-title="Fiche d'une personne" class="column">
+
+  <div class="form">
+
+    <div class="message">Élise a 15 ans : au moins un accompagnant adulte est obligatoire.</div>
+
+    <section class="panel column">
+      <h2 class="title">Identité</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Type de personne *</label>
+          <select><option>Membre</option><option>Invité</option><option>Accompagnant</option></select>
+        </div>
+        <div class="field">
+          <label>Civilité *</label>
+          <select><option>Madame</option><option>Monsieur</option></select>
+        </div>
+        <div class="field">
+          <label>Nom *</label>
+          <input value="Marchal">
+        </div>
+        <div class="field">
+          <label>Prénom *</label>
+          <input value="Élise">
+        </div>
+        <div class="field">
+          <label>Date de naissance *</label>
+          <input type="date" value="2011-03-08">
+          <span class="hint">15 ans</span>
+        </div>
+      </div>
+      <label class="checkbox"><input type="checkbox"> Est maître de jeu</label>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Coordonnées</h2>
+      <div class="field">
+        <label>Rue et numéro *</label>
+        <input value="Rue des Tanneurs 12">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Code postal *</label>
+          <input value="7000">
+        </div>
+        <div class="field">
+          <label>Localité *</label>
+          <input value="Mons">
+        </div>
+        <div class="field">
+          <label>Téléphone *</label>
+          <input value="0470 12 34 56">
+        </div>
+        <div class="field error">
+          <label>E-mail *</label>
+          <input value="elise.marchal">
+          <span class="hint">Adresse incomplète : il manque le « @ ».</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Pseudonymes</h2>
+      <p class="text muted">Facultatif. Chaque pseudonyme est unique dans le club.</p>
+      <table class="table">
+        <thead><tr><th>Pseudonyme</th><th class="action"></th></tr></thead>
+        <tbody>
+          <tr><td>Brindille</td><td class="action"><button class="button button-small">Retirer</button></td></tr>
+          <tr><td>Élya</td><td class="action"><button class="button button-small">Retirer</button></td></tr>
+        </tbody>
+      </table>
+      <div class="field error">
+        <label>Nouveau pseudonyme</label>
+        <div class="search">
+          <input value="Lunaris">
+          <button class="button">Ajouter</button>
+        </div>
+        <span class="hint">« Lunaris » est déjà le pseudonyme d'une autre personne. Choisissez-en un autre.</span>
+      </div>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Accompagnants</h2>
+      <p class="text muted">Obligatoire de 12 à 18 ans : au moins un adulte, membre ou non. Il peut y en avoir plusieurs.</p>
+      <table class="table">
+        <thead><tr><th>Nom</th><th>Prénom</th><th>Type</th><th>Téléphone</th><th class="action"></th></tr></thead>
+        <tbody>
+          <tr><td>Marchal</td><td>Catherine</td><td>Accompagnant</td><td>0475 98 76 54</td><td class="action"><button class="button button-small">Retirer</button></td></tr>
+        </tbody>
+      </table>
+      <div class="field">
+        <label>Ajouter un accompagnant</label>
+        <div class="search">
+          <input placeholder="Nom, prénom ou pseudonyme">
+          <button class="button">Rechercher</button>
+          <a class="button" href="#views/PersonDetailView">Créer sa fiche</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Cotisation</h2>
+      <p class="text">Inscription le 12/12/2026 : il reste 4 semaines sur 52 dans l'année.</p>
+      <p class="text-strong">Cotisation 2026 à payer : 3,07 €</p>
+      <p class="small muted">Calculée par l'application : cotisation annuelle de 40,00 € × 4 ÷ 52. Elle apparaîtra chez le trésorier après l'enregistrement. Montants fictifs.</p>
+    </section>
+
+    <div class="row align-right">
+      <a class="button" href="#views/MemberListView">Annuler</a>
+      <a class="button button-primary" href="#views/MemberListView">Enregistrer</a>
+    </div>
+
+  </div>
+
+  <!-- Other states of the same screen, kept visible in the mockup. -->
+  <div class="form">
+    <p class="guide-label">Le même écran dans d'autres cas</p>
+
+    <section class="panel column">
+      <h2 class="title">Moins de 12 ans : inscription refusée</h2>
+      <div class="grid-2">
+        <div class="field error">
+          <label>Date de naissance *</label>
+          <input type="date" value="2016-05-20">
+          <span class="hint">10 ans. Le club accepte les membres à partir de 12 ans.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel column">
+      <h2 class="title">Invité ou accompagnant : fiche courte</h2>
+      <p class="text muted">Pour un non-membre, seuls restent le nom et le prénom, ou un pseudonyme : au moins l'un des deux. Les panneaux Coordonnées, Accompagnants et Cotisation sont masqués, et « Est maître de jeu » aussi.</p>
+      <div class="message">Cette personne est déjà venue une fois comme invitée, le 14/11/2026. Elle doit adhérer pour revenir.</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Type de personne *</label>
+          <select><option>Invité</option><option>Membre</option><option>Accompagnant</option></select>
+          <span class="hint">Pour une adhésion, choisissez « Membre » : la fiche est conservée et se complète.</span>
+        </div>
+        <div class="field">
+          <label>Pseudonyme</label>
+          <input value="Vlad le Rouge">
+        </div>
+        <div class="field">
+          <label>Nom</label>
+          <input value="">
+        </div>
+        <div class="field">
+          <label>Prénom</label>
+          <input value="">
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>

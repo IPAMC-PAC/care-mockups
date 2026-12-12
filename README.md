@@ -52,6 +52,18 @@ Cette liste n'existe pas dans l'application : là, le menu dépend du compte con
 
 Un écran prévu mais pas encore dessiné affiche « Écran à venir ».
 
+## Les trois gabarits d'écran
+
+Tous les écrans suivent l'un de ces trois modèles. Pour un nouvel écran, on copie celui qui lui ressemble.
+
+| Gabarit | Composition | Exemple à copier |
+| --- | --- | --- |
+| Liste | Une recherche, un bouton « Ajouter », un tableau | `views/MemberListView.html` |
+| Fiche | Des panneaux l'un sous l'autre, « Annuler » et « Enregistrer » en bas à droite | `views/PersonDetailView.html` |
+| Liste avec panneau | Le tableau à gauche, la fiche de la ligne choisie à droite | à venir |
+
+Certains écrans montrent aussi, sous le titre « Le même écran dans d'autres cas », des états qu'on ne voit pas en même temps dans l'application (une erreur, une variante).
+
 ## Ajouter un écran
 
 1. Copier un écran existant dans `views/`, avec un nom anglais en PascalCase terminé par `View` : `MemberDetailView.html`.

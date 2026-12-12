@@ -24,7 +24,7 @@ a            { color: var(--primary); font-weight: 600; }
 .panel   { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 24px; } /* Border */
 
 /* --- Buttons ---------------------------------------------------------- */
-.button { font: inherit; font-weight: 600; height: 40px; padding: 0 16px; border-radius: 4px; cursor: pointer;
+.button { font: inherit; font-weight: 600; height: 40px; padding: 0 16px; border-radius: 4px; cursor: pointer; white-space: nowrap;
           background: var(--surface); color: var(--text); border: 1px solid var(--border); }          /* Secondary = default button */
 .button:hover            { background: var(--primary-light); }
 .button:focus-visible    { outline: none; border: 2px solid var(--accent); padding: 0 15px; }
@@ -96,3 +96,17 @@ a            { color: var(--primary); font-weight: 600; }
 
 /* --- A link drawn as a button: used only for the navigation of the mockup --- */
 a.button        { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); }
+a.button-primary { color: var(--text-on-color); }
+a.button-danger  { color: var(--error); }
+
+/* --- Screen templates -------------------------------------------------------
+   Every screen of the application follows one of three templates:
+   1. List:            .toolbar (search + main button), then a .table
+   2. Detail (form):   .form (panels one under the other), buttons at the bottom right
+   3. List with panel: .grid-list-detail (table on the left, .panel on the right)   */
+.toolbar        { display: flex; justify-content: space-between; align-items: center; gap: 12px; }   /* DockPanel */
+.form           { display: flex; flex-direction: column; gap: 24px; max-width: 880px; }               /* StackPanel, MaxWidth="880" */
+.table a        { font-weight: 400; }                                                                /* row link: opens the detail screen */
+.table .action  { text-align: right; width: 1%; white-space: nowrap; }                               /* column of a small button */
+.button-small   { height: 32px; padding: 0 12px; }                                                   /* button inside a table row */
+.button-small:focus-visible { padding: 0 11px; }
