@@ -7,25 +7,28 @@
   <link rel="stylesheet" href="styles/colors.css">
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="layout/layout.css">
-  <link rel="stylesheet" href="styles/guide.css">
 </head>
 <body>
-  <!-- The shell: the menu and the header never change, only #content changes. -->
-  <div class="shell" id="shell">
-    <nav class="menu" id="menu"></nav>
-    <div class="main-area">
-      <header class="header">
-        <h1 class="title" id="screen-title"></h1>
-        <div class="row">
-          <span class="text muted" id="current-user"></span>
-          <a class="button" href="#views/ChangePasswordView">Changer mon mot de passe</a>
-          <a class="button" href="#views/LoginView">Se déconnecter</a>
+  <!-- Entry page: two separate spaces, the application mockup and the component charter. -->
+  <div class="shell blank">
+    <main class="content">
+      <div class="column">
+        <h1 class="title">CARE – Maquettes</h1>
+        <p class="text muted">Maquettes de travail, données fictives. L'application sera en WPF.</p>
+        <div class="grid-2">
+          <div class="panel panel-narrow column">
+            <h2 class="title">Maquette de l'application</h2>
+            <p class="text">Les écrans tels que les utilisateurs les verront, profil par profil.</p>
+            <div class="row"><a class="button button-primary" href="app.html">Ouvrir la maquette</a></div>
+          </div>
+          <div class="panel panel-narrow column">
+            <h2 class="title">Charte de composants</h2>
+            <p class="text">Pour l'équipe : couleurs, textes, espacements et composants, avec le code à copier.</p>
+            <div class="row"><a class="button" href="charter.html">Ouvrir la charte</a></div>
+          </div>
         </div>
-      </header>
-      <main class="content" id="content"></main>
-    </div>
+      </div>
+    </main>
   </div>
-  <script src="js/profiles.js"></script>
-  <script src="js/navigation.js"></script>
 </body>
 </html>

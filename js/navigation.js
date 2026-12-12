@@ -1,7 +1,7 @@
 // Small router without any framework: a single page (index.html), the content changes with the address.
 // Same idea as MainLayout + @Body in Blazor, or MainWindow + ContentControl in WPF.
-// Address  index.html#views/MemberListView  ->  loads  views/MemberListView.html
-const DEFAULT_PAGE = 'views/LoginView';
+// Address  app.html#views/MemberListView  ->  loads  views/MemberListView.html
+const DEFAULT_PAGE = document.body.dataset.site === 'charter' ? 'guide/Colors' : 'views/LoginView';
 
 async function loadFile(file) {
   const response = await fetch(file);
@@ -9,19 +9,26 @@ async function loadFile(file) {
   return response.text();
 }
 
-// Menu: the mockup-only profile switch, the screens of the current profile, then the charter.
+// Two separate spaces share this router: the application mockup (app.html) and the component charter (charter.html).
+const IS_CHARTER = document.body.dataset.site === 'charter';
+
+// Menu of the application mockup: the mockup-only profile switch, then the screens of the current profile.
+// Menu of the charter: the fixed list of layout/charter-menu.html.
 async function showMenu() {
+  if (IS_CHARTER) {
+    try { document.getElementById('menu').innerHTML = await loadFile('layout/charter-menu.html'); }
+    catch (error) { document.getElementById('menu').textContent = 'Menu indisponible'; }
+    return;
+  }
   const profile = currentProfile();
   const links = profile.menu.map(item => '<a href="#views/' + item.view + '">' + item.label + '</a>').join('');
   const options = Object.keys(PROFILES).map(key =>
     '<option value="' + key + '"' + (key === currentProfileKey() ? ' selected' : '') + '>' + PROFILES[key].label + '</option>').join('');
-  let charter = '';
-  try { charter = await loadFile('layout/menu.html'); } catch (error) { charter = ''; }
   document.getElementById('menu').innerHTML =
     '<div class="brand">CARE</div>' +
     '<div class="mockup-tools"><label class="small muted" for="profile-switch">Maquette : voir comme</label>' +
     '<select id="profile-switch">' + options + '</select></div>' +
-    links + charter +
+    links +
     '<span class="small muted mockup-note">Maquette de travail, données fictives. L\'application sera en WPF.</span>';
   document.getElementById('current-user').textContent = profile.user + ', ' + profile.label.toLowerCase();
 }
