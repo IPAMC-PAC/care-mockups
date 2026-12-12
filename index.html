@@ -11,16 +11,21 @@
 </head>
 <body>
   <!-- The shell: the menu and the header never change, only #content changes. -->
-  <div class="shell">
+  <div class="shell" id="shell">
     <nav class="menu" id="menu"></nav>
     <div class="main-area">
       <header class="header">
         <h1 class="title" id="screen-title"></h1>
-        <span class="notice">Maquette de travail, données fictives. L'application sera en WPF.</span>
+        <div class="row">
+          <span class="text muted" id="current-user"></span>
+          <a class="button" href="#views/ChangePasswordView">Changer mon mot de passe</a>
+          <a class="button" href="#views/LoginView">Se déconnecter</a>
+        </div>
       </header>
       <main class="content" id="content"></main>
     </div>
   </div>
+  <script src="js/profiles.js"></script>
   <script src="js/navigation.js"></script>
 </body>
 </html>

@@ -32,6 +32,7 @@ Le contenu des écrans est chargé par un petit script. Un double-clic sur `inde
 | `styles/guide.css` | Le style des pages de charte uniquement | Aucun |
 | `views/<Name>View.html` | Un fichier par écran | `Views/<Name>View.xaml` |
 | `js/navigation.js` | Change l'écran affiché dans la coquille | Le `ContentControl` et `NavigationService` |
+| `js/profiles.js` | Les quatre profils et le menu de chacun | Le menu construit par `MainViewModel` selon les droits |
 
 ## La charte, à consulter avant chaque écran
 
@@ -43,11 +44,19 @@ Besoin d'un champ de texte ? Ouvrir « Formulaires », copier le code du champ, 
 Le code affiché est lu directement dans l'exemple : il est donc toujours juste.
 Les styles WPF cités (`PrimaryButton`, `DangerButton`) arriveront avec `Styles.xaml`.
 
+## Les profils
+
+L'application a quatre profils : présidence, secrétaire, trésorier, vérificateur des comptes. Chacun a son menu.
+Dans la maquette, la liste « Maquette : voir comme », en haut du menu, permet de passer de l'un à l'autre.
+Cette liste n'existe pas dans l'application : là, le menu dépend du compte connecté.
+
+Un écran prévu mais pas encore dessiné affiche « Écran à venir ».
+
 ## Ajouter un écran
 
 1. Copier un écran existant dans `views/`, avec un nom anglais en PascalCase terminé par `View` : `MemberDetailView.html`.
 2. Garder la première balise `<div data-title="...">` : c'est le titre affiché dans le bandeau (en français).
-3. Ajouter un lien dans `layout/menu.html` : `<a href="#views/MemberDetailView">Fiche membre</a>`.
+3. Ajouter l'écran au menu du profil concerné, dans `js/profiles.js` : `{ label: 'Fiche membre', view: 'MemberDetailView' }`.
 4. N'utiliser que les classes de `styles/components.css`. Pas de style écrit dans l'écran.
 
 ## Les couleurs

@@ -1,0 +1,43 @@
+<!-- View: LoginView. WPF file: src/Care.Client/Views/LoginView.xaml
+     Covers: F01 (log in). Shown alone, without the menu (data-layout="blank").
+     Mockup: the button opens the first screen of the profile chosen in "Maquette : voir comme". -->
+<div data-title="Connexion" data-layout="blank" class="column">
+
+  <div class="panel panel-narrow column">
+    <h1 class="title">CARE</h1>
+    <p class="text muted">Connectez-vous avec le compte que la présidence vous a créé.</p>
+
+    <div class="field">
+      <label>Identifiant *</label>
+      <input value="sophie.lambert">
+    </div>
+    <div class="field">
+      <label>Mot de passe *</label>
+      <input type="password" value="motdepasse">
+    </div>
+
+    <div class="row align-right">
+      <button class="button button-primary" data-login>Se connecter</button>
+    </div>
+
+    <p class="small muted">Mot de passe oublié ? Demandez à la présidence de le réinitialiser.</p>
+  </div>
+
+  <!-- Second state of the same screen, kept visible in the mockup: wrong identifier or password. -->
+  <div class="panel panel-narrow column">
+    <p class="guide-label">Le même écran après une erreur</p>
+    <div class="message message-error">Identifiant ou mot de passe incorrect.</div>
+    <div class="field">
+      <label>Identifiant *</label>
+      <input value="sophie.lambert">
+    </div>
+    <div class="field">
+      <label>Mot de passe *</label>
+      <input type="password" value="">
+    </div>
+    <div class="row align-right">
+      <button class="button button-primary" data-login>Se connecter</button>
+    </div>
+  </div>
+
+</div>
